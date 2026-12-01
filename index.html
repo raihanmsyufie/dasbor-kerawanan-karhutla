@@ -358,16 +358,18 @@ sr.addEventListener("click",e=>{const b=e.target.closest("button");if(b){pilih(b
 // faktor, tren, teks tetap
 const IRRK=[["Gambut (% luas)","Gambut","Tambah 1% luas gambut, luas kebakaran naik sekitar 3,6%."],["Defisit hujan kemarau (%)","Defisit hujan","Defisit naik 10 poin, luas kebakaran naik sekitar 9%."],["Pembukaan lahan tahun lalu (% luas)","Pembukaan lahan","Membuka lahan seluas 1% wilayah tahun lalu menggandakan luas kebakaran."],["Hutan primer (% luas)","Hutan primer","Tambah 1% hutan primer, luas kebakaran naik sekitar 1%."],["Kebun sawit (% luas)","Kebun sawit","Tidak berpengaruh signifikan."]];
 document.getElementById("irr").innerHTML=IRRK.map(([v,n,t])=>{const r=D.irr.find(x=>x.Variabel===v);return `<div class="kartu"><div class="nm">${n}</div><b>${fmt(r.IRR,3)}</b><p>${t}</p><p>p-value ${r["p-value"]<.001?"< 0,001":fmt(r["p-value"],3)}</p></div>`}).join("");
-(function(){const th=Object.keys(D.tren),v=Object.values(D.tren).map(x=>x/1000),mx=Math.max(...v),x=i=>90+i*80,h=t=>t/mx*170;
+(function(){const th=Object.keys(D.tren),v=Object.values(D.tren).map(x=>x/1000),mx=Math.max(...v),x=i=>90+i*80,y=t=>215-t/mx*175;
  let s='<line x1="50" x2="850" y1="215" y2="215" stroke="#e5ddcf"/>';
- s+=v.map((t,i)=>`<rect class="tb" x="${x(i)-26}" y="${215-h(t)}" width="52" height="${h(t)}" rx="4" fill="#cb6440" style="transform-origin:${x(i)}px 215px;transition:transform .7s var(--ease) ${i*60}ms"><title>${th[i]}, ${fmt(t)} ribu ha</title></rect><text x="${x(i)}" y="${208-h(t)}" text-anchor="middle" font-size="13" fill="#22261f">${fmt(t)}</text><text x="${x(i)}" y="236" text-anchor="middle" font-size="13" fill="#585a51">${th[i]}</text>`).join("");
+ const pts=v.map((t,i)=>x(i)+","+y(t)).join(" ");
+ s+=`<polyline id="garis-tren" fill="none" stroke="#a3472b" stroke-width="2.5" stroke-linejoin="round" points="${pts}" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s var(--ease)"/>`;
+ s+=v.map((t,i)=>`<circle class="tb" cx="${x(i)}" cy="${y(t)}" r="5" fill="#a3472b" stroke="#fffdf9" stroke-width="2" style="opacity:0;transition:opacity .4s ease ${300+i*80}ms"><title>${th[i]}, ${fmt(t)} ribu ha</title></circle><text x="${i>0&&v[i-1]>v[i]*3?x(i)+10:x(i)}" y="${y(t)-12}" text-anchor="${i>0&&v[i-1]>v[i]*3?"start":"middle"}" font-size="13" fill="#22261f">${fmt(t)}</text><text x="${x(i)}" y="236" text-anchor="middle" font-size="13" fill="#585a51">${th[i]}</text>`).join("");
  document.getElementById("tren").innerHTML=s;})();
 document.getElementById("t-ambang").textContent=`${fmt(AMB["Sangat tinggi"])} hektare untuk Sangat tinggi, ${fmt(AMB["Tinggi"])} hektare untuk Tinggi, dan ${fmt(AMB["Sedang"])} hektare untuk Sedang`;
 document.getElementById("tabel-arah").innerHTML=[...FAKTOR,"Riwayat kebakaran"].map(f=>`<tr><td>${f}</td><td style="text-align:justify">${ARAH[f]}</td></tr>`).join("");
 
 // animasi sekali saat terlihat
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(e.target.id==="mk1")e.target.classList.add("on");if(e.target.id==="tren")e.target.querySelectorAll(".tb").forEach(r=>r.style.transform="scaleY(1)");io.unobserve(e.target)}}),{threshold:.4});
-document.querySelectorAll("#tren .tb").forEach(r=>r.style.transform=matchMedia("(prefers-reduced-motion: reduce)").matches?"scaleY(1)":"scaleY(0)");
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(e.target.id==="mk1")e.target.classList.add("on");if(e.target.id==="tren"){document.getElementById("garis-tren").style.strokeDashoffset=0;e.target.querySelectorAll(".tb").forEach(r=>r.style.opacity=1)}io.unobserve(e.target)}}),{threshold:.4});
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){document.getElementById("garis-tren").style.strokeDashoffset=0;document.querySelectorAll("#tren .tb").forEach(r=>r.style.opacity=1)}
 io.observe(document.getElementById("mk1"));io.observe(document.getElementById("tren"));
 semua();
 const awal=[...W].sort((a,b)=>a.rk-b.rk)[0];pilih(awal.k);
