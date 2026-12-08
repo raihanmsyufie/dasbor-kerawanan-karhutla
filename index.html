@@ -76,6 +76,7 @@ button.pil[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);colo
 /* hal 4 */
 .dua{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
 .dua>.kartu{min-height:0;padding:12px 16px;display:flex;flex-direction:column;gap:clamp(4px,1vh,8px);overflow:auto}
+.dua>.kartu:first-child{overflow:hidden}
 #profil{font-size:.95em}
 .cari{position:relative;width:100%;max-width:420px;margin:0 auto}
 .cari input,select{font:inherit;width:100%;border:1px solid var(--sf2);background:var(--sf);border-radius:8px;padding:8px 12px;min-height:42px;color:var(--ink);text-align:center}
@@ -98,8 +99,10 @@ button.pil[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);colo
 #profil>*{animation:naik .55s var(--ease) both}#profil>*:nth-child(2){animation-delay:40ms}#profil>*:nth-child(3){animation-delay:80ms}#profil>*:nth-child(4){animation-delay:120ms}#profil>*:nth-child(5){animation-delay:160ms}
 #hasil .besar{animation:naik .45s var(--ease) both}
 @keyframes naik{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.top{display:flex;flex-direction:column}
-.top button{display:grid;grid-template-columns:24px minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr) 104px;gap:8px;align-items:center;font-size:.92em;padding:clamp(2px,.5vh,6px) 8px;border:0;border-top:1px solid var(--sf2);background:none;font:inherit;color:inherit;cursor:pointer;text-align:left;font-family:"Golos Text",sans-serif;font-variant-numeric:tabular-nums;min-height:clamp(32px,4.6vh,40px);border-radius:6px}
+.top{display:flex;flex-direction:column;flex:1;min-height:0;overflow:auto;scroll-behavior:smooth;border-top:1px solid var(--sf2)}
+.top .kosong{color:var(--mu);text-align:center;padding:14px}
+.top mark{background:linear-gradient(var(--hl),var(--hl)) no-repeat 0 92%/100% 55%;color:inherit;border-radius:.2em}
+.top button{display:grid;grid-template-columns:32px minmax(0,1.25fr) minmax(0,.9fr) minmax(0,1fr) 124px;gap:8px;align-items:center;font-size:.92em;padding:clamp(2px,.5vh,6px) 8px;border:0;border-top:1px solid var(--sf2);background:none;font:inherit;color:inherit;cursor:pointer;text-align:left;font-family:"Golos Text",sans-serif;font-variant-numeric:tabular-nums;min-height:clamp(32px,4.6vh,40px);border-radius:6px}
 .top button:hover,.top button[aria-pressed="true"]{background:color-mix(in oklab,var(--hl) 45%,var(--sf))}
 .top b{text-align:center}
 .top .nm{font-weight:600;line-height:1.25}
@@ -177,7 +180,7 @@ input[type=range]{width:100%;accent-color:var(--ac);min-height:26px;margin:2px 0
 </section>
 
 <section class="hal" data-nama="Peta kerawanan">
-<h2 class="judul-hal">Peta kerawanan menurut kondisi kemarau</h2>
+<h2 class="judul-hal">Peta kerawanan pada <span class="mark skn-t"></span></h2>
 <div class="pil-wrap" id="preset" role="group" aria-label="Kondisi kemarau"></div>
 <p class="ket" id="ket" aria-live="polite"></p>
 <div class="peta-grid">
@@ -191,11 +194,12 @@ input[type=range]{width:100%;accent-color:var(--ac);min-height:26px;margin:2px 0
 </section>
 
 <section class="hal" data-nama="Profil wilayah">
-<h2 class="judul-hal">Kenapa rawan, dan apa yang perlu dilakukan <span class="skn" id="skn4" style="font-size:.5em;vertical-align:middle"></span></h2>
+<h2 class="judul-hal">Profil wilayah pada <span class="mark skn-t"></span></h2>
+<p class="sub">Kenapa rawan, dan apa yang perlu dilakukan. Klik nama di daftar atau ketik untuk menyaring</p>
 <div class="dua">
 <div class="kartu">
-<div class="cari"><label for="cari" style="position:absolute;left:-9999px">Cari kabupaten/kota</label><input id="cari" type="text" role="combobox" aria-expanded="false" aria-controls="saran" aria-autocomplete="list" placeholder="Ketik nama kabupaten/kota atau provinsi" autocomplete="off"><div class="saran" id="saran" role="listbox"></div></div>
-<h3 style="font-size:1.05em;font-weight:600">10 kabupaten/kota paling rawan</h3>
+<div class="cari"><label for="cari" style="position:absolute;left:-9999px">Cari kabupaten/kota</label><input id="cari" type="search" aria-controls="top" placeholder="Saring: ketik nama kabupaten/kota atau provinsi" autocomplete="off"></div>
+<h3 style="font-size:1.05em;font-weight:600" id="judul-daftar">Peringkat 498 kabupaten/kota</h3>
 <div class="top" id="top"></div>
 </div>
 <div class="kartu" id="profil" aria-live="polite"></div>
@@ -204,7 +208,7 @@ input[type=range]{width:100%;accent-color:var(--ac);min-height:26px;margin:2px 0
 
 <section class="hal" data-nama="Simulasi prediksi">
 <h2 class="judul-hal">Simulasi: kalau kondisinya berubah, seberapa rawan?</h2>
-<p class="sub">Geser kondisinya, model langsung menghitung perkiraan luas kebakaran dan kelasnya. Wilayah lain tetap pada <span class="skn" id="skn5"></span></p>
+<p class="sub">Geser kondisinya, model langsung menghitung perkiraan luas kebakaran dan kelasnya. Wilayah lain tetap pada <span class="skn-t" style="font-weight:600;color:var(--ink)"></span></p>
 <div class="sim">
 <div class="kartu">
 <div class="cari" style="max-width:none"><label for="pilih-sim" style="display:block;text-align:center;font-weight:600;margin-bottom:4px">Kabupaten/kota</label><input id="pilih-sim" type="text" role="combobox" aria-expanded="false" aria-controls="saran-sim" aria-autocomplete="list" autocomplete="off"><div class="saran" id="saran-sim" role="listbox"></div></div>
@@ -299,15 +303,20 @@ function profil(){
   <div class="arahan"><h4>Yang perlu dilakukan</h4><ol>${r.arah.map(x=>`<li>${x}</li>`).join("")}</ol></div>`;
 }
 function top10(){
-  const T=[...W].sort((a,b)=>a.rk-b.rk).slice(0,10),mx=T[0].mu,el=document.getElementById("top");
-  el.innerHTML=T.map(w=>`<button type="button" data-k="${w.k}" aria-pressed="${w.k===S.pilih}"><b>${w.rk}</b><span class="nm">${w.n}</span><span class="pv">${w.p}</span><span class="bt"><i style="width:${Math.max(3,w.mu/mx*62)}%"></i>${fmt(w.mu)} ha</span><span class="chip">${w.dom}</span></button>`).join("");
+  const q=(document.getElementById("cari").value||"").trim().toLowerCase();
+  const urut=[...W].sort((a,b)=>a.rk-b.rk),mx=urut[0].mu,el=document.getElementById("top");
+  const T=q?urut.filter(w=>w.n.toLowerCase().includes(q)||w.p.toLowerCase().includes(q)):urut;
+  document.getElementById("judul-daftar").textContent=q?`${T.length} dari 498 kabupaten/kota cocok`:"Peringkat 498 kabupaten/kota";
+  el.innerHTML=T.length?T.map(w=>`<button type="button" data-k="${w.k}" aria-pressed="${w.k===S.pilih}"><b>${w.rk}</b><span class="nm">${tandai(w.n,q)}</span><span class="pv">${tandai(w.p,q)}</span><span class="bt"><i style="width:${Math.max(2,w.mu/mx*62)}%"></i>${fmt(w.mu,w.mu<10?1:0)} ha</span><span class="chip">${w.dom}</span></button>`).join(""):'<p class="kosong">Tidak ada yang cocok. Coba ketik sebagian nama, contoh "pisau" atau "riau"</p>';
   el.classList.remove("tumbuh");requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("tumbuh")));
 }
+function gulirKe(k){const b=document.querySelector(`#top button[data-k="${k}"]`);if(b)b.scrollIntoView({block:"nearest",behavior:"smooth"})}
 document.getElementById("top").addEventListener("click",e=>{const b=e.target.closest("button");if(b)pilih(b.dataset.k)});
-function pilih(k){S.pilih=k;profil();document.querySelectorAll("#top button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));pilihSim(k)}
+function pilih(k){S.pilih=k;profil();document.querySelectorAll("#top button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));gulirKe(k);pilihSim(k)}
 function semua(){hitung();if(!S.pilih)S.pilih=[...W].sort((a,b)=>a.rk-b.rk)[0].k;gambarPeta();kpi();profil();top10();
   document.getElementById("ket").textContent=PRESET.find(p=>p[0]===S.preset)[2];
-  document.getElementById("skn4").textContent=namaPreset();document.getElementById("skn5").textContent=namaPreset();simulasi()}
+  document.querySelectorAll(".skn-t").forEach(x=>x.textContent=frasePreset());simulasi()}
+const frasePreset=()=>({d21:"kemarau basah seperti 2021",nol:"kemarau normal",d19:"kemarau kering seperti 2019",d26:"kemarau 2026"})[S.preset];
 const pre=document.getElementById("preset");
 PRESET.forEach(([k,n])=>{const b=document.createElement("button");b.className="pil";b.type="button";b.textContent=n;b.setAttribute("aria-pressed",k===S.preset);b.onclick=()=>{S.preset=k;pre.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));semua()};pre.appendChild(b)});
 // kolom cari dengan rekomendasi
@@ -315,7 +324,7 @@ const tandai=(s,q)=>{if(!q)return s;const i=s.toLowerCase().indexOf(q);return i<
 function buatCari(inp,box,onPick,awalTeks){let akt=-1,daftar=[];
   const tutup=()=>{box.classList.remove("buka");inp.setAttribute("aria-expanded","false");akt=-1};
   function isi(){const q=inp.value.trim().toLowerCase();
-    if(q.length<1||(awalTeks&&inp.value===awalTeks())){daftar=[...W].sort((a,b)=>a.rk-b.rk).slice(0,8);box.innerHTML='<div class="kep">Paling rawan pada '+namaPreset().toLowerCase()+'</div>'}
+    if(q.length<1||(awalTeks&&inp.value===awalTeks())){daftar=[...W].sort((a,b)=>a.rk-b.rk).slice(0,8);box.innerHTML='<div class="kep">Paling rawan pada '+frasePreset()+'</div>'}
     else{daftar=W.filter(w=>w.n.toLowerCase().includes(q)||w.p.toLowerCase().includes(q)).sort((a,b)=>(b.n.toLowerCase().startsWith(q)-a.n.toLowerCase().startsWith(q))||(b.n.toLowerCase().includes(q)-a.n.toLowerCase().includes(q))||a.rk-b.rk).slice(0,12);
       box.innerHTML=daftar.length?'<div class="kep">'+daftar.length+(daftar.length===12?"+":"")+' wilayah cocok</div>':'<p class="kosong">Tidak ditemukan. Coba ketik sebagian nama, contoh "pisau" atau "riau"</p>'}
     box.insertAdjacentHTML("beforeend",daftar.map((w,i)=>`<div role="option" id="${box.id}-${i}" data-k="${w.k}" aria-selected="false"><i style="background:${WK[w.kls]};${w.kls==="Rendah"?"border:1px solid #d8c57f":""}"></i><span>${tandai(w.n,q)}<small>${tandai(w.p,q)}, ${w.kls}</small></span><em>#${w.rk}</em></div>`).join(""));
@@ -329,7 +338,8 @@ function buatCari(inp,box,onPick,awalTeks){let akt=-1,daftar=[];
   inp.addEventListener("blur",()=>setTimeout(tutup,120));
 }
 const ci=document.getElementById("cari");
-buatCari(ci,document.getElementById("saran"),k=>{pilih(k);ci.value=""});
+ci.addEventListener("input",top10);
+ci.addEventListener("keydown",e=>{if(e.key==="Enter"){const b=document.querySelector("#top button");if(b){pilih(b.dataset.k)}}if(e.key==="Escape"){ci.value="";top10()}});
 
 // simulasi
 const inpSim=document.getElementById("pilih-sim"),sel={value:null},gD=document.getElementById("g-def"),gB=document.getElementById("g-buka"),gR=document.getElementById("g-riw");
@@ -377,7 +387,7 @@ function ke(i){i=Math.max(0,Math.min(HAL.length-1,i));HAL.forEach((h,j)=>{h.clas
   titik.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-current",j===i));
   document.getElementById("nama-hal").textContent=HAL[i].dataset.nama;document.getElementById("nomor").textContent=(i+1)+" dari "+HAL.length;
   document.getElementById("prev").disabled=i===0;const nx=document.getElementById("next");nx.disabled=i===HAL.length-1;
-  if(i===3)top10();HAL[i].querySelectorAll(".pembuka .angka,.pemicu .angka").forEach(el=>naik(el,0));history.replaceState(null,"","#"+(i+1))}
+  if(i===3){top10();gulirKe(S.pilih)}HAL[i].querySelectorAll(".pembuka .angka,.pemicu .angka").forEach(el=>naik(el,0));history.replaceState(null,"","#"+(i+1))}
 document.getElementById("prev").onclick=()=>ke(S.hal-1);document.getElementById("next").onclick=()=>ke(S.hal+1);
 document.addEventListener("keydown",e=>{if(e.target.matches("input,select,textarea"))return;if(e.key==="ArrowRight"||e.key==="PageDown")ke(S.hal+1);if(e.key==="ArrowLeft"||e.key==="PageUp")ke(S.hal-1)});
 semua();pilihSim(S.pilih);ke((parseInt(location.hash.slice(1))||1)-1);
