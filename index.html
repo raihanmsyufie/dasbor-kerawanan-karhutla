@@ -17,12 +17,12 @@ h1,h2,h3,h4{font-family:"Golos Text",sans-serif;text-align:center;margin:0}
 .atas{height:54px;display:flex;align-items:center;justify-content:center;gap:14px;border-bottom:1px solid var(--sf2);background:color-mix(in oklab,var(--sf) 80%,transparent)}
 .atas b{font-family:"Golos Text",sans-serif;font-weight:600}
 .titik{display:flex;gap:8px}
-.titik button{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ac);background:transparent;padding:0;cursor:pointer}
-.titik button[aria-current="true"]{background:var(--ac)}
+.titik button{width:12px;height:12px;border-radius:999px;border:1.5px solid var(--ac);background:transparent;padding:0;cursor:pointer;transition:width .5s var(--ease),background .3s}
+.titik button[aria-current="true"]{background:var(--ac);width:30px}
 .panggung{position:relative;height:calc(100vh - 54px - 64px);overflow:hidden}
-.hal{position:absolute;inset:0;padding:clamp(12px,2.2vh,26px) clamp(14px,2.4vw,40px);display:flex;flex-direction:column;gap:clamp(10px,1.8vh,18px);opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .5s var(--ease),transform .6s var(--ease),visibility 0s .6s}
-.hal.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s var(--ease),transform .6s var(--ease)}
-.hal.kiri{transform:translateX(-40px)}
+.hal{position:absolute;inset:0;padding:clamp(12px,2.2vh,26px) clamp(14px,2.4vw,40px);display:flex;flex-direction:column;gap:clamp(10px,1.8vh,18px);opacity:0;visibility:hidden;transform:translateX(70px);transition:opacity .55s cubic-bezier(.4,0,.2,1),transform .9s var(--ease),visibility 0s .9s}
+.hal.on{opacity:1;visibility:visible;transform:none;transition:opacity .7s cubic-bezier(.4,0,.2,1) .08s,transform 1s var(--ease)}
+.hal.kiri{transform:translateX(-70px)}
 .bawah{height:64px;display:flex;align-items:center;justify-content:center;gap:16px;border-top:1px solid var(--sf2);background:color-mix(in oklab,var(--sf) 80%,transparent)}
 .bawah span{font-family:"Golos Text",sans-serif;font-variant-numeric:tabular-nums;color:var(--mu);min-width:110px;text-align:center}
 .nav{font:600 1rem "Figtree",sans-serif;border:1px solid var(--ac);background:var(--sf);color:var(--ac);border-radius:8px;padding:8px 22px;min-height:44px;min-width:120px;cursor:pointer}
@@ -63,7 +63,7 @@ button.pil[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);colo
 .legenda i{width:13px;height:13px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.1)}
 .peta-wadah{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
 #peta{max-width:100%;max-height:100%;width:auto;height:100%;display:block}
-#peta path.w{stroke:var(--sf);stroke-width:.35;cursor:pointer;transition:fill .6s var(--ease)}
+#peta path.w{stroke:var(--sf);stroke-width:.35;cursor:pointer;transition:fill .8s var(--ease) var(--td,0ms),stroke .2s}
 #peta path.w:hover{stroke:var(--ink);stroke-width:.9}
 #peta path.prov{fill:none;stroke:#585a51;stroke-width:.55;pointer-events:none}
 .kpi{display:flex;flex-direction:column;gap:12px}
@@ -79,9 +79,25 @@ button.pil[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);colo
 #profil{font-size:.95em}
 .cari{position:relative;width:100%;max-width:420px;margin:0 auto}
 .cari input,select{font:inherit;width:100%;border:1px solid var(--sf2);background:var(--sf);border-radius:8px;padding:8px 12px;min-height:42px;color:var(--ink);text-align:center}
-.saran{position:absolute;top:100%;left:0;right:0;background:var(--sf);border:1px solid var(--sf2);border-radius:8px;z-index:5;max-height:240px;overflow:auto;display:none;margin-top:4px;box-shadow:0 8px 24px -12px rgba(34,38,31,.25)}
-.saran button{display:block;width:100%;border:0;background:none;padding:9px;font:inherit;cursor:pointer;min-height:42px;color:var(--ink)}
-.saran button:hover,.saran button:focus-visible{background:var(--bg)}
+.saran{position:absolute;top:100%;left:0;right:0;background:var(--sf);border:1px solid var(--bd);border-radius:10px;z-index:20;max-height:min(330px,52vh);overflow:auto;margin-top:6px;box-shadow:0 14px 34px -14px rgba(34,38,31,.35);opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .25s var(--ease),transform .35s var(--ease)}
+.saran.buka{opacity:1;transform:none;pointer-events:auto}
+.saran .kep{padding:8px 12px 4px;font-size:.8em;font-weight:600;color:var(--mu);text-align:center;letter-spacing:.02em}
+.saran [role=option]{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;border:0;background:none;padding:7px 12px;font:inherit;cursor:pointer;min-height:42px;color:var(--ink);text-align:left;border-top:1px solid color-mix(in oklab,var(--sf2) 60%,transparent)}
+.saran [role=option] i{width:12px;height:12px;border-radius:3px}
+.saran [role=option] small{display:block;color:var(--mu);font-size:.84em}
+.saran [role=option] em{font-style:normal;font-family:"Golos Text",sans-serif;font-variant-numeric:tabular-nums;color:var(--mu);font-size:.85em}
+.saran [role=option][aria-selected=true],.saran [role=option]:hover{background:color-mix(in oklab,var(--hl) 40%,var(--sf))}
+.saran mark{background:linear-gradient(var(--hl),var(--hl)) no-repeat 0 92%/100% 55%;color:inherit;border-radius:.2em}
+.saran .kosong{padding:12px;margin:0;color:var(--mu);text-align:center}
+.cari input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23585a51' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:12px 50%;padding-left:36px}
+.anim{opacity:0;transform:translateY(16px) scale(.985);transition:opacity .7s var(--ease) var(--d,0ms),transform .9s var(--ease) var(--d,0ms)}
+.hal.on .anim{opacity:1;transform:none}
+.kartu{transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.tiga .kartu:hover,.pemicu .kartu:hover,.kpi .kartu:hover{transform:translateY(-3px);box-shadow:0 1px 2px rgba(34,38,31,.05),0 16px 30px -16px rgba(34,38,31,.28)}
+.pemicu svg{transition:transform .6s var(--ease)}.pemicu .kartu:hover svg{transform:scale(1.08) rotate(-3deg)}
+#profil>*{animation:naik .55s var(--ease) both}#profil>*:nth-child(2){animation-delay:40ms}#profil>*:nth-child(3){animation-delay:80ms}#profil>*:nth-child(4){animation-delay:120ms}#profil>*:nth-child(5){animation-delay:160ms}
+#hasil .besar{animation:naik .45s var(--ease) both}
+@keyframes naik{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .top{display:flex;flex-direction:column}
 .top button{display:grid;grid-template-columns:24px minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr) 104px;gap:8px;align-items:center;font-size:.92em;padding:clamp(2px,.5vh,6px) 8px;border:0;border-top:1px solid var(--sf2);background:none;font:inherit;color:inherit;cursor:pointer;text-align:left;font-family:"Golos Text",sans-serif;font-variant-numeric:tabular-nums;min-height:clamp(32px,4.6vh,40px);border-radius:6px}
 .top button:hover,.top button[aria-pressed="true"]{background:color-mix(in oklab,var(--hl) 45%,var(--sf))}
@@ -127,9 +143,10 @@ input[type=range]{width:100%;accent-color:var(--ac);min-height:26px;margin:2px 0
  .hal{position:static;opacity:1;visibility:visible;transform:none;min-height:auto;padding:22px 14px}
  .tiga,.pemicu,.peta-grid,.dua,.sim{grid-template-columns:1fr}#peta{width:100%;height:auto}
  .alasan p{text-align:left}
+ .anim{opacity:1;transform:none}
  .top button{grid-template-columns:24px minmax(0,1fr) auto}.top .pv{display:none}.top .bt{grid-column:2/4;grid-row:2}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}.mark{background-size:100% 50%}.top .bt i{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.anim{opacity:1;transform:none}.mark{background-size:100% 50%}.top .bt i{transform:scaleX(1)}}
 </style>
 </head>
 <body>
@@ -177,7 +194,7 @@ input[type=range]{width:100%;accent-color:var(--ac);min-height:26px;margin:2px 0
 <h2 class="judul-hal">Kenapa rawan, dan apa yang perlu dilakukan <span class="skn" id="skn4" style="font-size:.5em;vertical-align:middle"></span></h2>
 <div class="dua">
 <div class="kartu">
-<div class="cari"><label for="cari" class="sr" style="position:absolute;left:-9999px">Cari kabupaten/kota</label><input id="cari" type="search" placeholder="Cari kabupaten/kota, contoh: Kubu Raya" autocomplete="off"><div class="saran" id="saran"></div></div>
+<div class="cari"><label for="cari" style="position:absolute;left:-9999px">Cari kabupaten/kota</label><input id="cari" type="text" role="combobox" aria-expanded="false" aria-controls="saran" aria-autocomplete="list" placeholder="Ketik nama kabupaten/kota atau provinsi" autocomplete="off"><div class="saran" id="saran" role="listbox"></div></div>
 <h3 style="font-size:1.05em;font-weight:600">10 kabupaten/kota paling rawan</h3>
 <div class="top" id="top"></div>
 </div>
@@ -190,7 +207,7 @@ input[type=range]{width:100%;accent-color:var(--ac);min-height:26px;margin:2px 0
 <p class="sub">Geser kondisinya, model langsung menghitung perkiraan luas kebakaran dan kelasnya. Wilayah lain tetap pada <span class="skn" id="skn5"></span></p>
 <div class="sim">
 <div class="kartu">
-<div><label for="pilih-sim" style="display:block;text-align:center;font-weight:600;margin-bottom:4px">Kabupaten/kota</label><select id="pilih-sim"></select></div>
+<div class="cari" style="max-width:none"><label for="pilih-sim" style="display:block;text-align:center;font-weight:600;margin-bottom:4px">Kabupaten/kota</label><input id="pilih-sim" type="text" role="combobox" aria-expanded="false" aria-controls="saran-sim" aria-autocomplete="list" autocomplete="off"><div class="saran" id="saran-sim" role="listbox"></div></div>
 <div class="geser"><label for="g-def">Kekeringan kemarau: hujan berkurang <output id="o-def"></output></label><input id="g-def" type="range" min="-50" max="100" step="any"><div class="baris"><span>lebih basah</span><span id="a-def"></span><span>sangat kering</span></div></div>
 <div class="geser"><label for="g-buka">Lahan dibuka tahun lalu <output id="o-buka"></output></label><input id="g-buka" type="range" min="0" max="5" step="any"><div class="baris"><span>0%</span><span id="a-buka"></span><span>5% wilayah</span></div></div>
 <div class="geser"><label for="g-riw">Rata-rata kebakaran 3 tahun terakhir <output id="o-riw"></output></label><input id="g-riw" type="range" min="0" max="100" step="any"><div class="baris"><span>tidak pernah</span><span id="a-riw"></span><span>sangat sering</span></div></div>
@@ -237,7 +254,7 @@ const X0=94.8,Y1=6.2,SK=1000/46.4,NS="http://www.w3.org/2000/svg",svg=document.g
 function jalur(g){const poly=g.type==="Polygon"?[g.coordinates]:g.coordinates;let s="";poly.forEach(pg=>pg.forEach(r=>{s+="M"+r.map(c=>((c[0]-X0)*SK).toFixed(1)+","+((Y1-c[1])*SK).toFixed(1)).join("L")+"Z"}));return s}
 const defs=document.createElementNS(NS,"defs");defs.innerHTML='<pattern id="arsir" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#f3efe8"/><line x1="0" y1="0" x2="0" y2="5" stroke="#a99c8c" stroke-width="1.4"/></pattern>';svg.appendChild(defs);
 const pathK={};
-G.kab.features.forEach(f=>{const p=document.createElementNS(NS,"path");p.setAttribute("d",jalur(f.geometry));p.setAttribute("class","w");const k=f.properties.k;p.dataset.k=k||"";p.dataset.n=f.properties.n;
+G.kab.features.forEach(f=>{const p=document.createElementNS(NS,"path");p.setAttribute("d",jalur(f.geometry));p.setAttribute("class","w");{const g=f.geometry,c0=g.type==="Polygon"?g.coordinates[0][0]:g.coordinates[0][0][0];p.style.setProperty("--td",Math.round((c0[0]-X0)*SK*.5)+"ms")}const k=f.properties.k;p.dataset.k=k||"";p.dataset.n=f.properties.n;
   if(!k||!byK[k]){p.setAttribute("fill","url(#arsir)");p.style.cursor="default"}else{(pathK[k]=pathK[k]||[]).push(p)}svg.appendChild(p)});
 G.prov.features.forEach(f=>{const p=document.createElementNS(NS,"path");p.setAttribute("d",jalur(f.geometry));p.setAttribute("class","prov");svg.appendChild(p)});
 const tip=document.getElementById("tip");
@@ -258,6 +275,7 @@ function kpi(){
   document.getElementById("kpi").innerHTML=`<div class="kartu"><b class="angka">${st.length}</b><span>kabupaten/kota sangat rawan</span><small>dari 498 kabupaten/kota</small></div>
   <div class="kartu"><b class="angka">${fmt(porsi)}%</b><span>perkiraan luas kebakaran nasional</span><small>ada di wilayah yang sangat rawan</small></div>
   <div class="kartu"><b class="angka">${mx}</b><span>wilayah sangat rawan di ${nama}</span><small>provinsi dengan jumlah terbanyak</small></div>`;
+  document.querySelectorAll("#kpi .angka").forEach((el,i)=>naik(el,kpiLalu[i]||0));kpiLalu=[...document.querySelectorAll("#kpi .angka")].map(el=>urai(el.textContent).v);
 }
 function alasan(w){
   const f=FAKTOR.filter(x=>Math.exp(w.c[x])>=1.25).sort((a,b)=>w.c[b]-w.c[a]);const k=[];
@@ -286,22 +304,39 @@ function top10(){
   el.classList.remove("tumbuh");requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("tumbuh")));
 }
 document.getElementById("top").addEventListener("click",e=>{const b=e.target.closest("button");if(b)pilih(b.dataset.k)});
-function pilih(k){S.pilih=k;profil();document.querySelectorAll("#top button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));document.getElementById("pilih-sim").value=k;awalSim()}
+function pilih(k){S.pilih=k;profil();document.querySelectorAll("#top button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));pilihSim(k)}
 function semua(){hitung();if(!S.pilih)S.pilih=[...W].sort((a,b)=>a.rk-b.rk)[0].k;gambarPeta();kpi();profil();top10();
   document.getElementById("ket").textContent=PRESET.find(p=>p[0]===S.preset)[2];
   document.getElementById("skn4").textContent=namaPreset();document.getElementById("skn5").textContent=namaPreset();simulasi()}
 const pre=document.getElementById("preset");
 PRESET.forEach(([k,n])=>{const b=document.createElement("button");b.className="pil";b.type="button";b.textContent=n;b.setAttribute("aria-pressed",k===S.preset);b.onclick=()=>{S.preset=k;pre.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));semua()};pre.appendChild(b)});
-const ci=document.getElementById("cari"),sr=document.getElementById("saran");
-ci.addEventListener("input",()=>{const t=ci.value.trim().toLowerCase();if(t.length<2){sr.style.display="none";return}
-  const h=W.filter(w=>w.n.toLowerCase().includes(t)).slice(0,8);
-  sr.innerHTML=h.map(w=>`<button type="button" data-k="${w.k}">${w.n}, ${w.p}</button>`).join("")||'<p style="padding:10px;margin:0;color:#585a51">Tidak ditemukan</p>';sr.style.display="block"});
-sr.addEventListener("click",e=>{const b=e.target.closest("button");if(b){pilih(b.dataset.k);sr.style.display="none";ci.value=""}});
-document.addEventListener("click",e=>{if(!e.target.closest(".cari"))sr.style.display="none"});
+// kolom cari dengan rekomendasi
+const tandai=(s,q)=>{if(!q)return s;const i=s.toLowerCase().indexOf(q);return i<0?s:s.slice(0,i)+"<mark>"+s.slice(i,i+q.length)+"</mark>"+s.slice(i+q.length)};
+function buatCari(inp,box,onPick,awalTeks){let akt=-1,daftar=[];
+  const tutup=()=>{box.classList.remove("buka");inp.setAttribute("aria-expanded","false");akt=-1};
+  function isi(){const q=inp.value.trim().toLowerCase();
+    if(q.length<1||(awalTeks&&inp.value===awalTeks())){daftar=[...W].sort((a,b)=>a.rk-b.rk).slice(0,8);box.innerHTML='<div class="kep">Paling rawan pada '+namaPreset().toLowerCase()+'</div>'}
+    else{daftar=W.filter(w=>w.n.toLowerCase().includes(q)||w.p.toLowerCase().includes(q)).sort((a,b)=>(b.n.toLowerCase().startsWith(q)-a.n.toLowerCase().startsWith(q))||(b.n.toLowerCase().includes(q)-a.n.toLowerCase().includes(q))||a.rk-b.rk).slice(0,12);
+      box.innerHTML=daftar.length?'<div class="kep">'+daftar.length+(daftar.length===12?"+":"")+' wilayah cocok</div>':'<p class="kosong">Tidak ditemukan. Coba ketik sebagian nama, contoh "pisau" atau "riau"</p>'}
+    box.insertAdjacentHTML("beforeend",daftar.map((w,i)=>`<div role="option" id="${box.id}-${i}" data-k="${w.k}" aria-selected="false"><i style="background:${WK[w.kls]};${w.kls==="Rendah"?"border:1px solid #d8c57f":""}"></i><span>${tandai(w.n,q)}<small>${tandai(w.p,q)}, ${w.kls}</small></span><em>#${w.rk}</em></div>`).join(""));
+    akt=-1;box.classList.add("buka");inp.setAttribute("aria-expanded","true")}
+  function sorot(i){const o=[...box.querySelectorAll("[role=option]")];if(!o.length)return;akt=(i+o.length)%o.length;o.forEach((x,j)=>x.setAttribute("aria-selected",j===akt));o[akt].scrollIntoView({block:"nearest"});inp.setAttribute("aria-activedescendant",o[akt].id)}
+  inp.addEventListener("focus",()=>{if(awalTeks)inp.select();isi()});
+  inp.addEventListener("input",isi);
+  inp.addEventListener("keydown",e=>{if(e.key==="ArrowDown"){e.preventDefault();if(!box.classList.contains("buka"))isi();sorot(akt+1)}else if(e.key==="ArrowUp"){e.preventDefault();sorot(akt-1)}
+    else if(e.key==="Enter"){const o=box.querySelectorAll("[role=option]");const x=o[akt<0?0:akt];if(x){e.preventDefault();onPick(x.dataset.k);tutup();inp.blur()}}else if(e.key==="Escape"){tutup();inp.blur()}});
+  box.addEventListener("mousedown",e=>{const x=e.target.closest("[role=option]");if(x){e.preventDefault();onPick(x.dataset.k);tutup();inp.blur()}});
+  inp.addEventListener("blur",()=>setTimeout(tutup,120));
+}
+const ci=document.getElementById("cari");
+buatCari(ci,document.getElementById("saran"),k=>{pilih(k);ci.value=""});
 
 // simulasi
-const sel=document.getElementById("pilih-sim"),gD=document.getElementById("g-def"),gB=document.getElementById("g-buka"),gR=document.getElementById("g-riw");
-sel.innerHTML=[...W].sort((a,b)=>a.p.localeCompare(b.p)||a.n.localeCompare(b.n)).map(w=>`<option value="${w.k}">${w.n}, ${w.p}</option>`).join("");
+const inpSim=document.getElementById("pilih-sim"),sel={value:null},gD=document.getElementById("g-def"),gB=document.getElementById("g-buka"),gR=document.getElementById("g-riw");
+const teksSim=()=>{const w=byK[sel.value];return w?w.n+", "+w.p:""};
+function pilihSim(k){sel.value=k;inpSim.value=teksSim();awalSim()}
+buatCari(inpSim,document.getElementById("saran-sim"),k=>pilihSim(k),teksSim);
+inpSim.addEventListener("blur",()=>setTimeout(()=>{if(document.activeElement!==inpSim)inpSim.value=teksSim()},150));
 const riwHa=w=>Math.exp(w.lr)-1;
 const rMax=w=>Math.max(200,Math.ceil(riwHa(w)*3/100)*100);
 function awalSim(){const w=byK[sel.value];if(!w)return;
@@ -324,20 +359,28 @@ function simulasi(){const w=byK[sel.value];if(!w)return;
   <div class="banding"><span>Simulasi</span><i style="background:${WK[kls]==="#f6e3a1"?"#cb6440":WK[kls]};width:${Math.max(1,mu/mx*100)}%"></i><span>${fmt(mu,mu<10?1:0)} ha</span></div></div>
   `}
 [gD,gB,gR].forEach(x=>x.addEventListener("input",simulasi));
-sel.addEventListener("change",awalSim);
 document.getElementById("reset").onclick=awalSim;
 
+// angka berjalan
+let kpiLalu=[];const kurangGerak=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function urai(s){const m=s.trim().match(/^([+−]?)([\d.]+(?:,\d+)?)(.*)$/);if(!m)return null;const dec=(m[2].split(",")[1]||"").length;return {pre:m[1],v:parseFloat(m[2].replace(/\./g,"").replace(",",".")),dec,suf:m[3]}}
+function naik(el,dari=0){const u=urai(el.textContent);if(!u||kurangGerak)return;const t0=performance.now(),dur=1100;
+  const f=now=>{const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,4),v=dari+(u.v-dari)*e;el.textContent=u.pre+fmt(v,u.dec)+u.suf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+// munculnya elemen berurutan
+const WADAH=["pembuka","tiga","pemicu","peta-grid","dua","sim","kpi"];
+function siapkanAnim(h){let i=0;const jalan=el=>{[...el.children].forEach(c=>{if(WADAH.some(x=>c.classList.contains(x))&&!c.classList.contains("kpi"))jalan(c);else{c.classList.add("anim");c.style.setProperty("--d",(i++*85)+"ms")}})};jalan(h)}
 // halaman
 const HAL=[...document.querySelectorAll(".hal")],titik=document.getElementById("titik");
+HAL.forEach(siapkanAnim);
 HAL.forEach((h,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Halaman "+(i+1)+", "+h.dataset.nama);b.onclick=()=>ke(i);titik.appendChild(b)});
 function ke(i){i=Math.max(0,Math.min(HAL.length-1,i));HAL.forEach((h,j)=>{h.classList.toggle("on",j===i);h.classList.toggle("kiri",j<i);h.setAttribute("aria-hidden",j!==i)});S.hal=i;
   titik.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-current",j===i));
   document.getElementById("nama-hal").textContent=HAL[i].dataset.nama;document.getElementById("nomor").textContent=(i+1)+" dari "+HAL.length;
   document.getElementById("prev").disabled=i===0;const nx=document.getElementById("next");nx.disabled=i===HAL.length-1;
-  if(i===3)top10();history.replaceState(null,"","#"+(i+1))}
+  if(i===3)top10();HAL[i].querySelectorAll(".pembuka .angka,.pemicu .angka").forEach(el=>naik(el,0));history.replaceState(null,"","#"+(i+1))}
 document.getElementById("prev").onclick=()=>ke(S.hal-1);document.getElementById("next").onclick=()=>ke(S.hal+1);
 document.addEventListener("keydown",e=>{if(e.target.matches("input,select,textarea"))return;if(e.key==="ArrowRight"||e.key==="PageDown")ke(S.hal+1);if(e.key==="ArrowLeft"||e.key==="PageUp")ke(S.hal-1)});
-semua();sel.value=S.pilih;awalSim();ke((parseInt(location.hash.slice(1))||1)-1);
+semua();pilihSim(S.pilih);ke((parseInt(location.hash.slice(1))||1)-1);
 </script>
 </body>
 </html>
